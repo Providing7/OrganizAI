@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Notes - OrganizAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">IA</div>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <h1 class="app-title">Core Notes Application</h1>
+            </div>
+            
+            <div class="header-right">
+                <button class="help-btn">?</button>
+                <button class="btn-primary">Crie sua conta com um e-mail</button>
+                <button class="btn-google">
+                    <span class="google-icon">G</span>
+                    Continuar com o Google
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="main-title">Core Notes</h1>
+                <div class="search-container">
+                    <div class="search-icon">🔍</div>
+                    <input
+                        type="text"
+                        placeholder="Search notes..."
+                        class="search-input"
+                        id="searchInput"
+                    />
+                </div>
+            </div>
+
+            <!-- Note Input -->
+            <div class="note-input-container">
+                <form class="note-form" id="noteForm">
+                    <textarea
+                        placeholder="Take a note..."
+                        class="note-textarea"
+                        id="noteTextarea"
+                        rows="3"
+                    ></textarea>
+                    
+                    <div class="note-options">
+                        <input
+                            type="color"
+                            value="#ffcc00"
+                            class="color-picker"
+                            id="colorPicker"
+                        />
+                        <label class="favorite-checkbox">
+                            <input type="checkbox" id="favoriteCheckbox" />
+                            ⭐ Favorito
+                        </label>
+                        <button type="submit" class="btn-save">Salvar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Favorites Section -->
+            <section class="notes-section">
+                <h2 class="section-title">Favorites</h2>
+                <div class="notes-grid" id="favoritesGrid">
+                    <!-- Shopping list (yellow card) -->
+                    <div class="note-card favorite" style="background-color: #fef3c7;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Shopping list</h3>
+                            <button class="favorite-btn active" onclick="toggleFavorite(this)">⭐</button>
+                        </div>
+                        <div class="note-content">
+                            <p>• Milk</p>
+                            <p>• Eggs</p>
+                            <p>• Bread</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+
+                    <!-- Meeting notes (light blue card) -->
+                    <div class="note-card favorite" style="background-color: #dbeafe;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Meeting notes</h3>
+                            <button class="favorite-btn active" onclick="toggleFavorite(this)">⭐</button>
+                        </div>
+                        <div class="note-content">
+                            <p>Reunião semanal da equipe</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Others Section -->
+            <section class="notes-section">
+                <h2 class="section-title">Others</h2>
+                <div class="notes-grid" id="othersGrid">
+                    <!-- Project ideas (light orange card) -->
+                    <div class="note-card" style="background-color: #fed7aa;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Project ideas</h3>
+                            <button class="favorite-btn" onclick="toggleFavorite(this)">☆</button>
+                        </div>
+                        <div class="note-content">
+                            <p>Launch new website</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+
+                    <!-- Vacation plans (light green card) -->
+                    <div class="note-card" style="background-color: #dcfce7;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Vacation plans</h3>
+                            <button class="favorite-btn" onclick="toggleFavorite(this)">☆</button>
+                        </div>
+                        <div class="note-content">
+                            <p>Visit Rome in June</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Gerenciar cookies ou desativar</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Core Notes - OrganizAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos globais diretamente no HTML porque estamos evitando o uso de arquivos externos */
+        :root {
+            font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            font-weight: 400;
+            color-scheme: light;
+            color: #213547;
+            background-color: #ffffff;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            min-height: 100vh;
+            background: #ffffff;
+        }
+
+        /* App Layout */
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .help-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #d1d5db;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        .help-btn:hover {
+            background: #f9fafb;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-google {
+            background: #ffffff;
+            color: #1f2937;
+            border: 1px solid #d1d5db;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-google:hover {
+            background: #f9fafb;
+        }
+
+        .google-icon {
+            width: 16px;
+            height: 16px;
+            background: #4285f4;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 32px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .content-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .main-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1f2937;
+            margin: 0;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            color: #9ca3af;
+            font-size: 16px;
+        }
+
+        .search-input {
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 300px;
+            background: #ffffff;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        /* Note Input */
+        .note-input-container {
+            margin-bottom: 48px;
+        }
+
+        .note-form {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .note-textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            font-family: inherit;
+            resize: none;
+            background: transparent;
+            min-height: 60px;
+        }
+
+        .note-textarea::placeholder {
+            color: #9ca3af;
+        }
+
+        .note-options {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .color-picker {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .favorite-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #6b7280;
+            cursor: pointer;
+        }
+
+        .favorite-checkbox input {
+            margin: 0;
+        }
+
+        .btn-save {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            background: #059669;
+        }
+
+        /* Notes Sections */
+        .notes-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 0 0 16px 0;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        /* Note Cards */
+        .note-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            min-height: 120px;
+        }
+
+        .note-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .note-card.favorite {
+            border: 2px solid #fbbf24;
+        }
+
+        .note-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .note-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin: 0;
+            flex: 1;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #d1d5db;
+            transition: color 0.2s;
+        }
+
+        .favorite-btn.active {
+            color: #fbbf24;
+        }
+
+        .favorite-btn:hover {
+            color: #fbbf24;
+        }
+
+        .note-content {
+            margin-bottom: 16px;
+        }
+
+        .note-content p {
+            margin: 0 0 8px 0;
+            color: #4b5563;
+            line-height: 1.5;
+        }
+
+        .note-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .note-card:hover .note-actions {
+            opacity: 1;
+        }
+
+        .btn-edit {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-edit:hover {
+            background: #2563eb;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 16px 24px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .footer p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .header-center {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .app-title {
+                font-size: 16px;
+            }
+
+            .header-right {
+                gap: 8px;
+            }
+
+            .btn-primary,
+            .btn-google {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
+            .main-content {
+                padding: 20px 16px;
+            }
+
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .main-title {
+                font-size: 32px;
+            }
+
+            .search-input {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .note-options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 28px;
+            }
+
+            .note-card {
+                padding: 16px;
+            }
+
+            .note-title {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">IA</div>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <h1 class="app-title">Core Notes Application</h1>
+            </div>
+            
+            <div class="header-right">
+                <button class="help-btn">?</button>
+                <button class="btn-primary">Crie sua conta com um e-mail</button>
+                <button class="btn-google">
+                    <span class="google-icon">G</span>
+                    Continuar com o Google
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="main-title">Core Notes</h1>
+                <div class="search-container">
+                    <div class="search-icon">🔍</div>
+                    <input
+                        type="text"
+                        placeholder="Search notes..."
+                        class="search-input"
+                        id="searchInput"
+                    />
+                </div>
+            </div>
+
+            <!-- Note Input -->
+            <div class="note-input-container">
+                <form class="note-form" id="noteForm">
+                    <textarea
+                        placeholder="Take a note..."
+                        class="note-textarea"
+                        id="noteTextarea"
+                        rows="3"
+                    ></textarea>
+                    
+                    <div class="note-options">
+                        <input
+                            type="color"
+                            value="#ffcc00"
+                            class="color-picker"
+                            id="colorPicker"
+                        />
+                        <label class="favorite-checkbox">
+                            <input type="checkbox" id="favoriteCheckbox" />
+                            ⭐ Favorito
+                        </label>
+                        <button type="submit" class="btn-save">Salvar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Favorites Section -->
+            <section class="notes-section">
+                <h2 class="section-title">Favorites</h2>
+                <div class="notes-grid" id="favoritesGrid">
+                    <!-- Shopping list (yellow card) -->
+                    <div class="note-card favorite" style="background-color: #fef3c7;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Shopping list</h3>
+                            <button class="favorite-btn active" onclick="toggleFavorite(this)">⭐</button>
+                        </div>
+                        <div class="note-content">
+                            <p>• Milk</p>
+                            <p>• Eggs</p>
+                            <p>• Bread</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+
+                    <!-- Meeting notes (light blue card) -->
+                    <div class="note-card favorite" style="background-color: #dbeafe;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Meeting notes</h3>
+                            <button class="favorite-btn active" onclick="toggleFavorite(this)">⭐</button>
+                        </div>
+                        <div class="note-content">
+                            <p>Reunião semanal da equipe</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Others Section -->
+            <section class="notes-section">
+                <h2 class="section-title">Others</h2>
+                <div class="notes-grid" id="othersGrid">
+                    <!-- Project ideas (light orange card) -->
+                    <div class="note-card" style="background-color: #fed7aa;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Project ideas</h3>
+                            <button class="favorite-btn" onclick="toggleFavorite(this)">☆</button>
+                        </div>
+                        <div class="note-content">
+                            <p>Launch new website</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+
+                    <!-- Vacation plans (light green card) -->
+                    <div class="note-card" style="background-color: #dcfce7;">
+                        <div class="note-card-header">
+                            <h3 class="note-title">Vacation plans</h3>
+                            <button class="favorite-btn" onclick="toggleFavorite(this)">☆</button>
+                        </div>
+                        <div class="note-content">
+                            <p>Visit Rome in June</p>
+                        </div>
+                        <div class="note-actions">
+                            <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                            <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Gerenciar cookies ou desativar</p>
+        </footer>
+    </div>
+
+    <script>
+        // JavaScript para funcionalidades básicas
+        let notes = [
+            {
+                id: 1,
+                title: "Shopping list",
+                content: "• Milk\n• Eggs\n• Bread",
+                color: "#fef3c7",
+                favorite: true
+            },
+            {
+                id: 2,
+                title: "Meeting notes",
+                content: "Reunião semanal da equipe",
+                color: "#dbeafe",
+                favorite: true
+            },
+            {
+                id: 3,
+                title: "Project ideas",
+                content: "Launch new website",
+                color: "#fed7aa",
+                favorite: false
+            },
+            {
+                id: 4,
+                title: "Vacation plans",
+                content: "Visit Rome in June",
+                color: "#dcfce7",
+                favorite: false
+            }
+        ];
+
+        // Função para adicionar nova nota
+        document.getElementById('noteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const textarea = document.getElementById('noteTextarea');
+            const colorPicker = document.getElementById('colorPicker');
+            const favoriteCheckbox = document.getElementById('favoriteCheckbox');
+            
+            const content = textarea.value.trim();
+            if (!content) return;
+            
+            const newNote = {
+                id: Date.now(),
+                title: content.split('\n')[0] || 'Nova nota',
+                content: content,
+                color: colorPicker.value,
+                favorite: favoriteCheckbox.checked
+            };
+            
+            notes.push(newNote);
+            renderNotes();
+            
+            // Limpar formulário
+            textarea.value = '';
+            favoriteCheckbox.checked = false;
+            colorPicker.value = '#ffcc00';
+        });
+
+        // Função para alternar favorito
+        function toggleFavorite(button) {
+            const noteCard = button.closest('.note-card');
+            const noteTitle = noteCard.querySelector('.note-title').textContent;
+            
+            const note = notes.find(n => n.title === noteTitle);
+            if (note) {
+                note.favorite = !note.favorite;
+                renderNotes();
+            }
+        }
+
+        // Função para editar nota
+        function editNote(button) {
+            const noteCard = button.closest('.note-card');
+            const noteTitle = noteCard.querySelector('.note-title').textContent;
+            
+            const note = notes.find(n => n.title === noteTitle);
+            if (note) {
+                document.getElementById('noteTextarea').value = note.content;
+                document.getElementById('colorPicker').value = note.color;
+                document.getElementById('favoriteCheckbox').checked = note.favorite;
+                
+                // Scroll para o formulário
+                document.querySelector('.note-input-container').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Função para excluir nota
+        function deleteNote(button) {
+            if (confirm('Tem certeza que deseja excluir esta nota?')) {
+                const noteCard = button.closest('.note-card');
+                const noteTitle = noteCard.querySelector('.note-title').textContent;
+                
+                notes = notes.filter(n => n.title !== noteTitle);
+                renderNotes();
+            }
+        }
+
+        // Função para buscar notas
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const allCards = document.querySelectorAll('.note-card');
+            
+            allCards.forEach(card => {
+                const title = card.querySelector('.note-title').textContent.toLowerCase();
+                const content = card.querySelector('.note-content').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Função para renderizar notas
+        function renderNotes() {
+            const favoritesGrid = document.getElementById('favoritesGrid');
+            const othersGrid = document.getElementById('othersGrid');
+            
+            // Limpar grids
+            favoritesGrid.innerHTML = '';
+            othersGrid.innerHTML = '';
+            
+            // Separar favoritos e outros
+            const favoriteNotes = notes.filter(note => note.favorite);
+            const otherNotes = notes.filter(note => !note.favorite);
+            
+            // Renderizar favoritos
+            favoriteNotes.forEach(note => {
+                favoritesGrid.appendChild(createNoteCard(note));
+            });
+            
+            // Renderizar outros
+            otherNotes.forEach(note => {
+                othersGrid.appendChild(createNoteCard(note));
+            });
+        }
+
+        // Função para criar card de nota
+        function createNoteCard(note) {
+            const card = document.createElement('div');
+            card.className = `note-card ${note.favorite ? 'favorite' : ''}`;
+            card.style.backgroundColor = note.color;
+            
+            const contentLines = note.content.split('\n').map(line => `<p>${line}</p>`).join('');
+            
+            card.innerHTML = `
+                <div class="note-card-header">
+                    <h3 class="note-title">${note.title}</h3>
+                    <button class="favorite-btn ${note.favorite ? 'active' : ''}" onclick="toggleFavorite(this)">
+                        ${note.favorite ? '⭐' : '☆'}
+                    </button>
+                </div>
+                <div class="note-content">
+                    ${contentLines}
+                </div>
+                <div class="note-actions">
+                    <button class="btn-edit" onclick="editNote(this)">Editar</button>
+                    <button class="btn-delete" onclick="deleteNote(this)">Excluir</button>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Inicializar
+        renderNotes();
+    </script>
+</body>
+</html>

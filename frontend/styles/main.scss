@@ -1,0 +1,504 @@
+// variaveis de cores e fontes
+$font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+$primary-color: #3b82f6;
+$success-color: #10b981;
+$danger-color: #ef4444;
+$warning-color: #fbbf24;
+$text-primary: #1f2937;
+$text-secondary: #6b7280;
+$text-muted: #9ca3af;
+$border-color: #e5e7eb;
+$background-light: #f9fafb;
+$white: #ffffff;
+
+// mixins para reutilização de estilos
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// botão base
+@mixin button-base {
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+// sombra para cartões
+@mixin card-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// estilos globais
+:root {
+  font-family: $font-family;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  color: #213547;
+  background-color: $white;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: $white;
+}
+
+// App Layout
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $white;
+}
+
+// Header
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid $border-color;
+  background: $white;
+
+  &-left {
+    display: flex;
+    align-items: center;
+  }
+
+  &-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  &-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    @include flex-center;
+    color: $white;
+    font-weight: 600;
+    font-size: 14px;
+  }
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: $text-primary;
+  margin: 0;
+}
+
+.help-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: $white;
+  @include flex-center;
+  cursor: pointer;
+  font-size: 16px;
+  color: $text-secondary;
+
+  &:hover {
+    background: $background-light;
+  }
+}
+
+// Buttons
+.btn-primary {
+  @include button-base;
+  background: $primary-color;
+  color: $white;
+  padding: 8px 16px;
+
+  &:hover {
+    background: #2563eb;
+  }
+}
+
+.btn-google {
+  @include button-base;
+  background: $white;
+  color: $text-primary;
+  border: 1px solid #d1d5db;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    background: $background-light;
+  }
+}
+
+.google-icon {
+  width: 16px;
+  height: 16px;
+  background: #4285f4;
+  border-radius: 2px;
+  @include flex-center;
+  color: $white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+// Main Content
+.main-content {
+  flex: 1;
+  padding: 32px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.main-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: $text-primary;
+  margin: 0;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: $text-muted;
+  font-size: 16px;
+}
+
+.search-input {
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 300px;
+  background: $white;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+}
+
+// Note Input
+.note-input-container {
+  margin-bottom: 48px;
+}
+
+.note-form {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  padding: 20px;
+  @include card-shadow;
+}
+
+.note-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-family: inherit;
+  resize: none;
+  background: transparent;
+  min-height: 60px;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+}
+
+.note-options {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.color-picker {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.favorite-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: $text-secondary;
+  cursor: pointer;
+
+  input {
+    margin: 0;
+  }
+}
+
+.btn-save {
+  @include button-base;
+  background: $success-color;
+  color: $white;
+  padding: 8px 16px;
+
+  &:hover {
+    background: #059669;
+  }
+}
+
+// Notes Sections
+.notes-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: $text-primary;
+  margin: 0 0 16px 0;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+// Note Cards
+.note-card {
+  background: $white;
+  border-radius: 12px;
+  padding: 20px;
+  @include card-shadow;
+  position: relative;
+  min-height: 120px;
+
+  &.favorite {
+    border: 2px solid $warning-color;
+  }
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  &-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0;
+    flex: 1;
+  }
+
+  &-content {
+    margin-bottom: 16px;
+
+    p {
+      margin: 0 0 8px 0;
+      color: #4b5563;
+      line-height: 1.5;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &-actions {
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:hover .note-actions {
+    opacity: 1;
+  }
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #d1d5db;
+  transition: color 0.2s;
+
+  &.active {
+    color: $warning-color;
+  }
+
+  &:hover {
+    color: $warning-color;
+  }
+}
+
+.btn-edit {
+  @include button-base;
+  background: $primary-color;
+  color: $white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+
+  &:hover {
+    background: #2563eb;
+  }
+}
+
+.btn-delete {
+  @include button-base;
+  background: $danger-color;
+  color: $white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+
+  &:hover {
+    background: #dc2626;
+  }
+}
+
+// Footer
+.footer {
+  padding: 16px 24px;
+  text-align: center;
+  border-top: 1px solid $border-color;
+  background: $background-light;
+
+  p {
+    margin: 0;
+    color: $text-secondary;
+    font-size: 14px;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .header {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    &-center {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+    }
+
+    &-right {
+      gap: 8px;
+    }
+  }
+
+  .app-title {
+    font-size: 16px;
+  }
+
+  .btn-primary,
+  .btn-google {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .main-content {
+    padding: 20px 16px;
+  }
+
+  .content-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .main-title {
+    font-size: 32px;
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .note-options {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 28px;
+  }
+
+  .note-card {
+    padding: 16px;
+
+    &-title {
+      font-size: 16px;
+    }
+  }
+
+  .section-title {
+    font-size: 20px;
+  }
+}
